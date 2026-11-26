@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+import { url } from '../lib';
+import JoinButton from '../components/JoinButton.astro';
+
+interface Props { title?: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name}: call times for EMS`;
+const here = Astro.url.pathname.replace(/\/$/, '');
+const links = [
+  { href: url('testers/'), label: 'Testers' },
+  { href: url('updates/'), label: 'Updates' },
+  { href: url('support/'), label: 'Support' },
+];
+const current = (href: string) => (here.startsWith(href.replace(/\/$/, '')) ? 'page' : undefined);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <link rel="icon" href={url('icon.svg')} type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href={url()}>
+          <img src={url('icon.svg')} alt="" width="30" height="30" />
+          {site.name}
+        </a>
+        <nav class="nav" aria-label="Main">
+          {links.map((l) => <a href={l.href} aria-current={current(l.href)}>{l.label}</a>)}
+        </nav>
+        <details class="menu">
+          <summary>Menu</summary>
+          <nav aria-label="Main">
+            {links.map((l) => <a href={l.href}>{l.label}</a>)}
+            <a href={url('privacy/')}>Privacy</a>
+          </nav>
+        </details>
+        <JoinButton />
+      </div>
+    </header>
+    <main>
+      <div class="wrap">
+        <slot />
+      </div>
+    </main>
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href={url('testers/')}>Testers</a>
+          <a href={url('privacy/')}>Privacy</a>
+          <a href={url('support/')}>Support</a>
+          <a href={url('updates/')}>Updates</a>
+        </nav>
+        <p>Built by {site.maker}, a paramedic.{site.studio && ` A ${site.studio} app.`} © {year} {site.maker}</p>
+      </div>
+    </footer>
+  </body>
+</html>

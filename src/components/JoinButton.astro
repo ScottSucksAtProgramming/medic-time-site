@@ -1,0 +1,15 @@
+---
+import { site } from '../site.config';
+import { url } from '../lib';
+interface Props { large?: boolean }
+const { large = false } = Astro.props;
+// App Store link wins, then a public TestFlight link, then the Testers page
+// (which explains how to request an invite).
+const href = site.appStoreUrl || site.publicTestFlightUrl || url('testers/');
+const label = site.appStoreUrl
+  ? 'Download on the App Store'
+  : site.publicTestFlightUrl
+    ? 'Join the beta'
+    : large ? 'Request a TestFlight invite' : 'Request an invite';
+---
+<a class:list={['button', 'cta', { large }]} href={href}>{label}</a>

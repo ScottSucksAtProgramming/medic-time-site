@@ -1,0 +1,19 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { splitSections } from '../sections';
+
+const page = (await getEntry('pages', 'privacy'))!;
+const { intro, sections } = splitSections(page.rendered?.html);
+---
+<Base title={page.data.title} description={page.data.description}>
+  <PageHead title={page.data.title} lede={page.data.description} icon="lock" updated={page.data.updated} />
+  {intro && <div class="prose intro" set:html={intro} />}
+  {sections.map((s, i) => (
+    <section class:list={['sec', 'prose', `sec-${s.slug}`, { 'summary-card': i === 0 }]} id={s.slug}>
+      <h2 set:html={s.title} />
+      <Fragment set:html={s.body} />
+    </section>
+  ))}
+</Base>

@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { url } from '../lib';
+---
+<Base title="Page not found">
+  <PageHead title="Page not found" icon="siren" />
+  <div class="prose">
+    <p>That page doesn't exist. Try the <a href={url()}>Medic Time home page</a>.</p>
+  </div>
+</Base>

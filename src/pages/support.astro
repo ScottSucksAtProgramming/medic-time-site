@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../site.config';
+import { splitSections, splitGroups, splitQuestions } from '../sections';
+
+const page = (await getEntry('pages', 'support'))!;
+const { intro, sections } = splitSections(page.rendered?.html);
+const faq = sections.find((s) => s.slug === 'faq');
+const rest = sections.filter((s) => s !== faq);
+const { intro: faqIntro, groups } = splitGroups(faq?.body);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base title={page.data.title} description={page.data.description}>
+  <PageHead title={page.data.title} lede={page.data.description} icon="chat" updated={page.data.updated} />
+
+  <div class="contact-card">
+    <span class="contact-icon"><Icon name="mail" size={26} /></span>
+    <div class="prose" set:html={intro} />
+    <a class="button" href={`mailto:${site.supportEmail}`}>Email support</a>
+  </div>
+
+  {rest.map((s) => (
+    <section class="sec prose" id={s.slug}>
+      <h2 set:html={s.title} />
+      <Fragment set:html={s.body} />
+    </section>
+  ))}
+
+  {faq && (
+    <section class="sec faq" id="faq">
+      <h2 set:html={faq.title} />
+      {faqIntro && <div class="prose" set:html={faqIntro} />}
+      {groups.length > 0 && (
+        <nav class="topic-chips" aria-label="FAQ topics">
+          {groups.map((g, i) => (
+            <a href={`#${g.slug}`}><span class="num">{pad(i + 1)}</span> <span set:html={g.title} /></a>
+          ))}
+        </nav>
+      )}
+      {groups.map((g, i) => (
+        <div class="faq-group" id={g.slug}>
+          <h3><span class="num">{pad(i + 1)}</span> <span set:html={g.title} /></h3>
+          {splitQuestions(g.body).map((qa) => (
+            <details>
+              <summary set:html={qa.q} />
+              <div class="answer" set:html={qa.a} />
+            </details>
+          ))}
+        </div>
+      ))}
+      {groups.length === 0 && splitQuestions(faq.body).map((qa) => (
+        <details>
+          <summary set:html={qa.q} />
+          <div class="answer" set:html={qa.a} />
+        </details>
+      ))}
+    </section>
+  )}
+</Base>

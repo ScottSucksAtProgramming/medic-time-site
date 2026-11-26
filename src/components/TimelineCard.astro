@@ -1,0 +1,32 @@
+---
+// A made-up call drawn in HTML (the same call as the export sample in home.md), standing in for a screenshot. It shows the idea
+// (one timeline, in order) and is labelled as a sample. It is not the export format.
+const rows = [
+  ['16:02', 'Response', ''],
+  ['16:04', 'Information', 'Delayed for train crossing.'],
+  ['16:09', 'On Scene', ''],
+  ['16:11', 'At Patient', ''],
+  ['16:17', 'Treatment', 'IV Access 20 gauge, Left forearm.'],
+  ['16:19', 'Medication', 'Fentanyl 100 µg IV'],
+  ['16:24', 'Treatment', 'Splinting and bleeding control, left leg.'],
+  ['16:32', 'From Scene', ''],
+  ['16:34', 'Information', 'Hospital notification. No codes.'],
+  ['16:43', 'At Destination', ''],
+  ['16:55', 'Transfer of Care', 'Sandoval, RN'],
+  ['17:10', 'In Service', ''],
+];
+---
+<figure class="timeline" aria-label="Sample call timeline">
+  <figcaption>
+    <span class="live" aria-hidden="true"></span>
+    Sample call
+  </figcaption>
+  <ol>
+    {rows.map(([t, what, detail]) => (
+      <li class:list={{ event: !!detail }}>
+        <time>{t}</time>
+        <span>{what}{detail && <small>{detail}</small>}</span>
+      </li>
+    ))}
+  </ol>
+</figure>

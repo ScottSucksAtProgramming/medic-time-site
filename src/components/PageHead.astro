@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { formatDate } from '../lib';
+interface Props { title: string; lede?: string; icon?: string; updated?: Date }
+const { title, lede, icon, updated } = Astro.props;
+---
+<header class="page-head">
+  {icon && <span class="page-icon"><Icon name={icon} size={28} /></span>}
+  <h1>{title}</h1>
+  {lede && <p class="lede">{lede}</p>}
+  {updated && <p class="meta">Last updated {formatDate(updated)}</p>}
+</header>

@@ -1,0 +1,40 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { url, formatDate } from '../../lib';
+import { splitSections, splitItems } from '../../sections';
+
+const posts = (await getCollection('updates', (p) => !p.data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+// "Coming next" lives in src/content/pages/updates.md and shows above the posts.
+const page = await getEntry('pages', 'updates');
+const next = splitSections(page?.rendered?.html).sections.find((x) => x.slug === 'coming-next');
+---
+<Base title="Updates" description="Release notes and news for Medic Time, newest first.">
+  <PageHead title="Updates" lede="Release notes for each beta build, and other news. Newest first." icon="timeline" />
+  {next && (
+    <section class="sec coming-next" id="coming-next">
+      <h2 set:html={next.title} />
+      <ul class="chips">
+        {splitItems(next.body).map((it) => (
+          <li><span set:html={it.label ? `<strong>${it.label}</strong> ${it.text}` : it.text} /></li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <ol class="updates">
+    {posts.map((p) => (
+      <li>
+        <p class="meta">
+          <time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time>
+          {p.data.version && ` · Version ${p.data.version}`}
+          {p.data.build && ` (build ${p.data.build})`}
+        </p>
+        <h2><a href={url(`updates/${p.id}/`)}>{p.data.title}</a></h2>
+        <p>{p.data.summary}</p>
+        {p.data.tags.length > 0 && <p class="tags">{p.data.tags.map((t) => <span class="tag">{t}</span>)}</p>}
+      </li>
+    ))}
+  </ol>
+</Base>

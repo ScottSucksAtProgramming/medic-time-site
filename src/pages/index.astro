@@ -1,0 +1,249 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import JoinButton from '../components/JoinButton.astro';
+import Icon from '../components/Icon.astro';
+import TimelineCard from '../components/TimelineCard.astro';
+import { site } from '../site.config';
+import { url } from '../lib';
+import { splitSections, splitItems, splitGroups, splitQuestions } from '../sections';
+
+const page = (await getEntry('pages', 'home'))!;
+const d = page.data;
+const { intro, sections } = splitSections(page.rendered?.html);
+
+// The last two words of the headline are drawn in brand blue ("by voice.").
+const words = (d.headline ?? '').trim().split(/\s+/);
+const head = words.slice(0, -2).join(' ');
+const tail = words.slice(-2).join(' ');
+
+// Icons for "What you get", picked by the card's bold title. No two the same.
+const trackIcon = (label: string) =>
+  /second/i.test(label) ? 'stopwatch'
+  : /med|treat/i.test(label) ? 'pill'
+  : /private|lock/i.test(label) ? 'lock'
+  : /eyes|patient/i.test(label) ? 'phone'
+  : /signal|offline/i.test(label) ? 'nosignal'
+  : /undo|fix/i.test(label) ? 'undo'
+  : /timeline|chart/i.test(label) ? 'timeline'
+  : /note/i.test(label) ? 'note'
+  : 'plus';
+
+// A short FAQ on the home page, picked from the Support page's FAQ (same words).
+const support = (await getEntry('pages', 'support'))!;
+const faqSec = splitSections(support.rendered?.html).sections.find((s) => s.slug === 'faq');
+const allQs = splitGroups(faqSec?.body).groups.flatMap((g) => splitQuestions(g.body));
+const homeQs = [/patient information/i, /need a signal/i, /ePCR/i, /which devices/i, /on duty/i]
+  .map((re) => allQs.find((qa) => re.test(qa.q)))
+  .filter((qa) => !!qa);
+---
+<Base description={d.description}>
+  <section class:list={['hero', { 'has-shot': !!d.screenshot }]}>
+    <div class="hero-text">
+      <p class="pill"><Icon name="heartbeat" size={18} class="doodle" /> Built by a paramedic, for EMS</p>
+      <h1>{head} <span class="accent">{tail}</span></h1>
+      <p class="lede">{d.subhead}</p>
+      <div class="cta-row">
+        <JoinButton large />
+      </div>
+      {d.ctaNote && <p class="note" set:html={d.ctaNote} />}
+    </div>
+    <div class="hero-art">
+      <div class="blob" aria-hidden="true"></div>
+      <Icon name="stopwatch" size={44} class="doodle float-a" />
+      <Icon name="siren" size={40} class="doodle float-b" />
+      <div class="iphone">
+        <span class="hw hw-action" aria-hidden="true"></span>
+        <span class="hw hw-vol-up" aria-hidden="true"></span>
+        <span class="hw hw-vol-down" aria-hidden="true"></span>
+        <span class="hw hw-power" aria-hidden="true"></span>
+        <div class="screen">
+          {d.screenshot ? (<>
+            <img src={url(d.screenshot)} width="1206" height="2622"
+              alt="Medic Time on iPhone during a call: a timeline of call times, a treatment, a medication and a transfer of care, with a button for each call time below." />
+            <div class="statusbar" aria-hidden="true">
+              <span class="sb-time">9:41</span>
+              <span class="sb-icons">
+                <svg viewBox="0 0 18 12" class="sb-signal"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                <svg viewBox="0 0 17 12" class="sb-wifi"><path d="M8.5 2.3c2.4 0 4.6.9 6.3 2.5l1.2-1.3A10.6 10.6 0 0 0 8.5.5 10.6 10.6 0 0 0 1 3.5l1.2 1.3A9 9 0 0 1 8.5 2.3Zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3a7.2 7.2 0 0 0-9.8 0l1.2 1.3c1-.9 2.3-1.4 3.7-1.4Zm0 3.5c-.5 0-1 .2-1.3.5L8.5 11.3l1.3-1.4c-.3-.3-.8-.5-1.3-.5Z"/></svg>
+                <svg viewBox="0 0 27 13" class="sb-battery"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" opacity=".45"/></svg>
+              </span>
+            </div>
+          </>) : <TimelineCard />}
+          <span class="island" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* The demo video section stays hidden until video: is set in home.md. */}
+  {d.video && (
+    <section class="sec video-sec">
+      <h2>See it in use</h2>
+      <p><a class="button" href={d.video}>Watch the demo</a></p>
+      {d.videoCaption && <p class="caption">{d.videoCaption}</p>}
+    </section>
+  )}
+
+  {intro && <div class="prose" set:html={intro} />}
+
+  {sections.map((s) => {
+    switch (s.slug) {
+      case 'who-its-for':
+        return (
+          <section class="sec statement" id={s.slug}>
+            <h2 class="eyebrow" set:html={s.title} />
+            <div class="statement-body" set:html={s.body} />
+          </section>
+        );
+      case 'why-i-built-it':
+        return (
+          <section class="sec band" id={s.slug}>
+            <article class="letter">
+              <span class="letter-badge" aria-hidden="true"><Icon name="heartbeat" size={24} /></span>
+              <h2 set:html={s.title} />
+              <Fragment set:html={s.body} />
+              <p class="signature">
+                <span class="sig-name">{site.maker}</span>
+                <span class="sig-role">Paramedic</span>
+              </p>
+            </article>
+          </section>
+        );
+      case 'how-it-works':
+        return (<>
+          <section class="sec split" id={s.slug}>
+            <div class="split-text steps">
+              <h2 set:html={s.title} />
+              <Fragment set:html={s.body} />
+            </div>
+            <div class="split-art">
+              {d.voiceDemo && d.voiceDemo.length > 0 && (
+                <div class="voice-card" role="img" aria-label="Example: logging a medication by voice with Siri">
+                  {d.voiceDemo.map((line) => line.siri
+                    ? <p class="siri-line"><Icon name="mic" size={18} /> <span>{line.siri}</span></p>
+                    : <p class="bubble">“{line.you}”</p>)}
+                </div>
+              )}
+            </div>
+          </section>
+          {d.exportSample && (
+            <section class="sec export" id="export">
+              <div class="export-text">
+                <h2>{d.exportTitle ?? 'What the export looks like'}</h2>
+                {d.exportIntro && <p class="lede">{d.exportIntro}</p>}
+                {d.exportNote && <p class="lede">{d.exportNote}</p>}
+              </div>
+              <div class="export-box">
+                <div class="export-bar">
+                  <span><Icon name="note" size={18} /> Exported call</span>
+                  <button type="button" class="copy" data-copy="export-text" hidden>Copy</button>
+                </div>
+                <pre id="export-text" tabindex="0">{d.exportSample.replace(/\n+$/, '')}</pre>
+              </div>
+            </section>
+          )}
+        </>);
+      case 'what-you-get':
+      case 'what-it-tracks':
+        return (
+          <section class="sec" id={s.slug}>
+            <h2 set:html={s.title} />
+            <ul class="feature-grid">
+              {splitItems(s.body).map((it) => (
+                <li>
+                  <span class="feature-icon"><Icon name={trackIcon(it.label)} /></span>
+                  {it.label && <h3 set:html={it.label} />}
+                  <p set:html={it.text} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      case 'what-it-doesnt-do':
+        return (
+          <section class="sec" id={s.slug}>
+            <div class="caution">
+              <h2 set:html={s.title} />
+              <ul class="x-list">
+                {splitItems(s.body).map((it) => (
+                  <li><Icon name="x" size={18} class="x" /><span set:html={it.label ? `<strong>${it.label}:</strong> ${it.text}` : it.text} /></li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        );
+      case 'coming-next':
+        return (
+          <section class="sec" id={s.slug}>
+            <h2 set:html={s.title} />
+            <ul class="chips">
+              {splitItems(s.body).map((it) => (
+                <li><span set:html={it.label ? `<strong>${it.label}</strong> ${it.text}` : it.text} /></li>
+              ))}
+            </ul>
+          </section>
+        );
+      default:
+        return (
+          <section class="sec prose" id={s.slug}>
+            <h2 set:html={s.title} />
+            <Fragment set:html={s.body} />
+          </section>
+        );
+    }
+  })}
+
+  {homeQs.length > 0 && (
+    <section class="sec faq home-faq" id="questions">
+      <h2>Common questions</h2>
+      {homeQs.map((qa) => (
+        <details>
+          <summary set:html={qa!.q} />
+          <div class="answer" set:html={qa!.a} />
+        </details>
+      ))}
+      <p class="more"><a href={url('support/#faq')}>More questions on the Support page →</a></p>
+    </section>
+  )}
+
+  <section class="closing">
+    <Icon name="heartbeat" size={56} class="doodle closing-doodle" />
+    <h2>Want to help shape it?</h2>
+    <p class="closing-note">Log call times, medications, and treatments by voice, and chart from one timeline.</p>
+    <JoinButton large />
+    <p class="closing-small">Free during beta.</p>
+  </section>
+
+  <aside class="caution caution-foot" aria-label="Limits">
+    <ul class="x-list">
+      <li><Icon name="x" size={18} class="x" /><span>Medic Time is a note-taking tool. It is not a medical device, doesn't give clinical advice, and doesn't replace your ePCR, your protocols, or your agency's documentation rules.</span></li>
+      <li><Icon name="x" size={18} class="x" /><span>Not built for patient information. Don't dictate names, dates of birth, or other identifiers.</span></li>
+    </ul>
+  </aside>
+  {d.exportSample && (
+    <script is:inline>
+      // Copy button for the export sample. Without JavaScript the button stays
+      // hidden and the text can still be selected and copied by hand.
+      document.querySelectorAll('button[data-copy]').forEach((btn) => {
+        const pre = document.getElementById(btn.dataset.copy);
+        if (!pre) return;
+        btn.hidden = false;
+        btn.addEventListener('click', async () => {
+          const text = pre.textContent;
+          let ok = false;
+          try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {}
+          if (!ok) {
+            const r = document.createRange(); r.selectNodeContents(pre);
+            const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+            try { ok = document.execCommand('copy'); } catch (e) {}
+          }
+          btn.textContent = ok ? 'Copied' : 'Text selected';
+          btn.classList.toggle('done', ok);
+          clearTimeout(btn._t);
+          btn._t = setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 2000);
+        });
+      });
+    </script>
+  )}
+</Base>
