@@ -1,6 +1,6 @@
 # Medic Time site
 
-Landing site for the Medic Time iOS app, served at medic-time.poweredbyghosts.com. Built with Astro 7, static output.
+Landing site for the Medic Time iOS app, served at medictime.poweredbyghosts.com. Built with Astro 7, static output.
 
 ## Commands
 - `npm run dev`: local server at http://localhost:4321/
@@ -33,6 +33,6 @@ Landing site for the Medic Time iOS app, served at medic-time.poweredbyghosts.co
 
 ## Hosting
 - GitHub Pages, deployed by `.github/workflows/deploy.yml` on push to `main`. In the repo's Settings > Pages, Source must be "GitHub Actions".
-- The custom domain comes from `public/CNAME` (medic-time.poweredbyghosts.com). The bare poweredbyghosts.com is not part of this site.
+- The custom domain comes from `public/CNAME` (medictime.poweredbyghosts.com). The bare poweredbyghosts.com is not part of this site.
 - DNS for poweredbyghosts.com is at DreamHost. pension.poweredbyghosts.com is a separate site there and must keep its own record.
 

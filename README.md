@@ -1,6 +1,6 @@
 # Medic Time site
 
-The landing site for Medic Time, at medic-time.poweredbyghosts.com: home, Testers, Updates, Privacy and Support.
+The landing site for Medic Time, at medictime.poweredbyghosts.com: home, Testers, Updates, Privacy and Support.
 
 ```
 npm install

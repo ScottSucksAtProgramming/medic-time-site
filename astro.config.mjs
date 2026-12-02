@@ -1,10 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// The site lives at its own subdomain, medic-time.poweredbyghosts.com,
+// The site lives at its own subdomain, medictime.poweredbyghosts.com,
 // so pages are built at the root (no base path).
 export default defineConfig({
-  site: 'https://medic-time.poweredbyghosts.com',
+  site: 'https://medictime.poweredbyghosts.com',
   trailingSlash: 'ignore',
   markdown: {
     // Plain code blocks styled by global.css, so they follow light and dark mode.
