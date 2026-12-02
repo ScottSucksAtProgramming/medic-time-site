@@ -3,7 +3,7 @@ title: Support
 description: Get help with Medic Time, and answers to common questions.
 ---
 
-Questions, bug reports, and feedback: [medic-time@kostolni.me](mailto:medic-time@kostolni.me)
+Questions, bug reports, and feedback: [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com)
 
 New to TestFlight? The [Testers](/testers/) page shows how to install the beta and send feedback.
 
@@ -16,7 +16,7 @@ Voice logging is the core of the beta, so that's where I most want to hear from 
 - Features you'd want.
 - Anything else, including how it fit into your real calls.
 
-Send it to [medic-time@kostolni.me](mailto:medic-time@kostolni.me), or use TestFlight's built-in feedback with a screenshot.
+Send it to [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com), or use TestFlight's built-in feedback with a screenshot.
 
 It's a beta. Keep your usual way of tracking times until you trust it. Export any call you need to keep before you update or delete the app, since your calls might be lost.
 

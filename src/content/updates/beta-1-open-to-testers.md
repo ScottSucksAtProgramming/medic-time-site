@@ -24,4 +24,4 @@ Apple approved the first Medic Time build for outside testing. If you've been in
 - **Standard iPhones first.** It runs on iPad and iPhone Duo but isn't laid out for either yet.
 - **The look will change.** This build's design isn't final.
 
-Thanks for testing. Feedback goes through TestFlight or [medic-time@kostolni.me](mailto:medic-time@kostolni.me).
+Thanks for testing. Feedback goes through TestFlight or [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com).

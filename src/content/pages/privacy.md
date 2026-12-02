@@ -62,4 +62,4 @@ If this policy changes, the new version will be posted at this address with a ne
 
 ### Contact
 
-Questions: [medic-time@kostolni.me](mailto:medic-time@kostolni.me)
+Questions: [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com)

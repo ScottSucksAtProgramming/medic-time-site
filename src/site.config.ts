@@ -5,7 +5,7 @@ export const site = {
     'Hands-free logging of call times, treatments, and medications. Built by an EMS provider, for EMS providers.',
   maker: 'Scott Kostolni',
   studio: 'Powered by Ghosts', // footer line; set to '' to hide
-  supportEmail: 'medic-time@kostolni.me',
+  supportEmail: 'medictime@poweredbyghosts.com',
 
   // Where "Join the beta" goes. While the beta is invite-only this stays empty
   // and the button opens the Testers page. Paste the public TestFlight link

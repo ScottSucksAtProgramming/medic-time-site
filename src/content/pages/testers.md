@@ -7,7 +7,7 @@ Thanks for helping test Medic Time. The beta runs through Apple's TestFlight, an
 
 ## How to join
 
-Right now the beta is invite-only. To ask for an invite, email [medic-time@kostolni.me](mailto:medic-time@kostolni.me?subject=Medic%20Time%20TestFlight%20invite).
+Right now the beta is invite-only. To ask for an invite, email [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com?subject=Medic%20Time%20TestFlight%20invite).
 
 1. Install [TestFlight](https://apps.apple.com/app/testflight/id899247664) from the App Store.
 2. Open your invite email on your iPhone.
@@ -29,7 +29,7 @@ Things we most want to hear about:
 ## How to send feedback
 
 - **In TestFlight:** take a screenshot while using the app and tap Share Beta Feedback, or open TestFlight and tap Send Beta Feedback. If the app crashes, TestFlight will ask whether to send a report.
-- **By email:** [medic-time@kostolni.me](mailto:medic-time@kostolni.me)
+- **By email:** [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com)
 
 Helpful feedback says what you were doing, what you expected and what happened instead. Leave out anything about the patient.
 
