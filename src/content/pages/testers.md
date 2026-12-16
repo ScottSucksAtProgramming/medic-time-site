@@ -7,13 +7,20 @@ Thanks for helping test Medic Time. The beta runs through Apple's TestFlight, an
 
 ## How to join
 
-Right now the beta is invite-only. To ask for an invite, email [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com?subject=Medic%20Time%20TestFlight%20invite).
+The beta is free and invite-only. To join:
 
-1. Install [TestFlight](https://apps.apple.com/app/testflight/id899247664) from the App Store.
-2. Open your invite email on your iPhone.
-3. Tap Accept, then Install.
+1. Install the free [TestFlight app](https://apps.apple.com/app/testflight/id899247664) from the App Store on your iPhone. Apple uses it to deliver beta apps.
+2. Email [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com?subject=Medic%20Time%20TestFlight%20invite&body=First%20and%20last%20name%3A%20%0AEmail%20for%20the%20invite%3A%20%0APhone%20number%3A%20%0AiPhone%20model%3A%20%0AiOS%20version%3A%20) with the subject "Medic Time TestFlight invite" (the button below fills this in for you) and include:
+   - Your first and last name, spelled in full
+   - The email address you want the TestFlight invite sent to
+   - A phone number I can reach you at (only used for the beta)
+   - Your iPhone model (Settings > General > About > Model Name)
+   - Your iOS version (Settings > General > About > iOS Version)
+3. When your invite arrives, open it on your iPhone, accept it in TestFlight, and tap Install.
 
-When a new build is ready, TestFlight will let you know.
+<p><a class="button cta large" href="mailto:medictime@poweredbyghosts.com?subject=Medic%20Time%20TestFlight%20invite&body=First%20and%20last%20name%3A%20%0AEmail%20for%20the%20invite%3A%20%0APhone%20number%3A%20%0AiPhone%20model%3A%20%0AiOS%20version%3A%20">Request a TestFlight invite</a></p>
+
+Medic Time needs iOS 18 or newer. If your phone is older, I'll let you know before sending an invite.
 
 ## What to test
 
