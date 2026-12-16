@@ -533,7 +533,7 @@ main { padding-block: 32px 72px; }
 .sec-what-to-test, .sec-how-to-send-feedback { max-width: 860px; }
 .sec-what-to-test li, .sec-how-to-send-feedback li {
   margin: 0 !important; background: var(--surface); border: 1px solid var(--rule);
-  border-radius: 12px; padding: 16px 18px;
+  border-radius: 12px; padding: 16px 18px; overflow-wrap: anywhere;
 }
 .sec-what-to-test li strong, .sec-how-to-send-feedback li strong { display: block; color: var(--accent); }
 .summary-card {

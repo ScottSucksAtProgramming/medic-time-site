@@ -36,7 +36,7 @@ Things we most want to hear about:
 ## How to send feedback
 
 - **In TestFlight:** take a screenshot while using the app and tap Share Beta Feedback, or open TestFlight and tap Send Beta Feedback. If the app crashes, TestFlight will ask whether to send a report.
-- **By email:** [medictime@poweredbyghosts.com](mailto:medictime@poweredbyghosts.com)
+- **By email:** [medictime@<wbr>poweredbyghosts.com](mailto:medictime@poweredbyghosts.com)
 
 Helpful feedback says what you were doing, what you expected and what happened instead. Leave out anything about the patient.
 
