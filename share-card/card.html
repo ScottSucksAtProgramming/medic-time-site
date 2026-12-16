@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- Source for public/share-card.png, the picture shown when the link is texted or posted.
+     Regenerate with: npm run share-card -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    color: #ffffff;
+    background:
+      radial-gradient(900px 500px at 85% 0%, rgba(0, 69, 192, 0.55), transparent 70%),
+      linear-gradient(160deg, #011d62 0%, #050d24 100%);
+    position: relative;
+  }
+  /* ECG-paper grid, same idea as the site background */
+  body::before {
+    content: ""; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(120, 160, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 255, 0.09) 1px, transparent 1px),
+      linear-gradient(rgba(120, 160, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(120, 160, 255, 0.04) 1px, transparent 1px);
+    background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  }
+  .text { position: absolute; left: 80px; top: 78px; width: 640px; }
+  .brand { display: flex; align-items: center; gap: 20px; font-size: 44px; font-weight: 750; letter-spacing: -0.5px; }
+  .brand img { width: 84px; height: 84px; filter: drop-shadow(0 8px 18px rgba(0,0,0,0.4)); }
+  h1 { margin-top: 44px; font-size: 66px; line-height: 1.06; font-weight: 800; letter-spacing: -1.5px; }
+  h1 span { color: #7aa7ff; }
+  .sub { margin-top: 26px; font-size: 29px; line-height: 1.35; color: #c9d6f2; }
+  .pill {
+    display: inline-block; margin-top: 34px; padding: 12px 24px; border-radius: 999px;
+    background: #f5a524; color: #011d62; font-size: 25px; font-weight: 750;
+  }
+  .phone {
+    position: absolute; left: 812px; top: 70px; width: 320px; height: 700px;
+    border-radius: 52px; padding: 12px; background: #1a1f2b;
+    box-shadow: 0 0 0 2px #3a4257, 0 30px 70px rgba(0, 0, 0, 0.55);
+    transform: rotate(4deg);
+  }
+  .phone img { width: 100%; border-radius: 41px; display: block; }
+</style>
+</head>
+<body>
+  <div class="text">
+    <div class="brand"><img src="../public/icon.png" alt="" />Medic Time</div>
+    <h1>Log call times and treatments <span>by voice.</span></h1>
+    <p class="sub">Hands-free documentation for EMS on iPhone.</p>
+    <div class="pill">Free beta on TestFlight</div>
+  </div>
+  <div class="phone"><img src="shot.png" alt="" /></div>
+</body>
+</html>

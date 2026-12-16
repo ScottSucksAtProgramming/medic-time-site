@@ -20,7 +20,8 @@ Landing site for the Medic Time iOS app, served at medictime.poweredbyghosts.com
 - Home hero: the last two words of `headline` are drawn in blue. The phone shows `screenshot` when set, otherwise the made-up sample call in `src/components/TimelineCard.astro` (labelled as a sample, not the export format).
 - Support FAQ: `### ` headings under `## FAQ` become the numbered topic chips; each bold question becomes an open/close item.
 - Icons are line doodles drawn in `src/components/Icon.astro`. No image files for decoration.
-- `public/icon.svg` is a stand-in until the real icon is added.
+- `public/icon.png` is the app icon (256px copy of the 1024px original in the Medic Time project assets). It is the favicon, the header logo and the logo on the share card.
+- Link previews (texts, social posts) use `public/share-card.png` (1200x630) on every page. It's drawn from `share-card/card.html`; after changing that, the icon or the app screenshot, run `npm run share-card` (needs Google Chrome and `dwebp`).
 - System fonts only. No third-party requests, analytics or trackers: the app's whole pitch is privacy.
 - No client framework. The only JavaScript is the inline Copy button on the export sample; the page works without it (the button stays hidden, the text is selectable). The phone menu and FAQs use `<details>`. Respect reduced motion.
 - Invite buttons (JoinButton, class `cta`) are amber with navy text so they stand out; other buttons stay blue. Red is for small doodles only.

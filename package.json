@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "todos": "astro build && node scripts/check-todos.mjs"
+    "todos": "astro build && node scripts/check-todos.mjs",
+    "share-card": "sh share-card/render.sh"
   },
   "engines": {
     "node": ">=22"

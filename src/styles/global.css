@@ -183,7 +183,7 @@ body::before {
   display: flex; align-items: center; gap: 10px; text-decoration: none;
   color: var(--fg); font-weight: 750; font-size: 1.08rem; letter-spacing: -0.01em; margin-right: auto;
 }
-.brand img { width: 32px; height: 32px; border-radius: 8px; }
+.brand img { width: 32px; height: 32px; }
 .nav { display: flex; gap: 22px; }
 .nav a { color: var(--fg); text-decoration: none; font-size: 0.95rem; font-weight: 500; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
